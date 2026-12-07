@@ -175,3 +175,29 @@ Report only what is written here.
 - Script: scripts/day13_score_summary.py (day13-v1); scorers: 6
 - H1-H4 (both methods): H1 4.59, H2 4.23, H3 3.54, H4 3.66; H3<=2: 22%
 - Agreement within 1 point: H1 90%, H2 88%, H3 78%, H4 77%
+
+## 2026-11-26 05:28 | home | Day 13 final automatic evaluation
+
+- Script: scripts/day13_final_eval.py (day13-v2); NVIDIA GeForce RTX 4060 Laptop GPU; PyTorch 2.15.0+cu132
+- Final model runs/day12/main_s44/best.pt: test loss 2.4294 (perplexity 11.35); bigram baseline test 12.86
+- best.pt|greedy+limits: finished 100%, repetitive 0%, wrong unit 10%
+- best.pt|sample: finished 100%, repetitive 0%, wrong unit 13%
+- last.pt|greedy+limits: finished 100%, repetitive 0%, wrong unit 6%
+- last.pt|sample: finished 100%, repetitive 0%, wrong unit 10%
+- Scoring sheet: 200 outputs (docs/day13/scoring_sheet.xlsx)
+
+## 2026-12-08 08:04 | home | Day 13 final automatic evaluation
+
+- Script: scripts/day13_final_eval.py (day13-v2); NVIDIA GeForce RTX 4060 Laptop GPU; PyTorch 2.15.0+cu132
+- Final model runs/day12/main_s44/best.pt: test loss 2.4294 (perplexity 11.35); bigram baseline test 12.86
+- best.pt|greedy+limits: finished 100%, repetitive 0%, wrong unit 10%
+- best.pt|sample: finished 100%, repetitive 0%, wrong unit 13%
+- last.pt|greedy+limits: finished 100%, repetitive 0%, wrong unit 6%
+- last.pt|sample: finished 100%, repetitive 0%, wrong unit 10%
+- Scoring sheet: 200 outputs (docs/day13/scoring_sheet.xlsx)
+
+## 2026-12-08 08:12 | Day 13 human scoring summary
+
+- Script: scripts/day13_score_summary.py (day13-v2); scorers: 6
+- H1-H4 (both methods): H1 4.43, H2 3.95, H3 3.77, H4 4.13; H3<=2: 12%
+- Agreement within 1 point: H1 81%, H2 80%, H3 82%, H4 86%

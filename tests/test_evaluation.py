@@ -17,9 +17,9 @@ TRAIN = ["年収が800万円以上の社員は？", "勤続年数が10年以上�
          "月平均残業時間が20時間を超える人", "賞与を除いた年収が500万円以上の社員", "社員番号100003の人"]
 
 
-def test_eval_prompt_list_matches_task6_table7() -> None:
+def test_eval_prompt_list_matches_task6_table7_doubled() -> None:
     prompts = load_eval_prompts(REPO_ROOT / "prompts/day13_eval_prompts.csv")
-    assert len(prompts) == 50
+    assert len(prompts) == 100
     for kind, (_, _, count) in PROMPT_KINDS.items():
         assert sum(p.kind == kind for p in prompts) == count
 

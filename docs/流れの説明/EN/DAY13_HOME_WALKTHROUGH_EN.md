@@ -8,6 +8,54 @@
 
 Task 11 is complete when the final evaluation table (`docs\DAY13_EVALUATION.md`) is written and pushed.
 
+## Day 13 again (version 2): 100 beginnings, 200 scored outputs
+
+This is the second run of Day 13. **The first Day 13 results are discarded, from the scoring sheet onwards.** What changes:
+
+| | First run | Version 2 |
+| --- | --- | --- |
+| Fixed beginnings | 50 | **100** (same 6 kinds, every count doubled: 20/20/20/20/10/10) |
+| Outputs scored by the team | 100 | **200** (100 beginnings × 2 methods) |
+| Time per scorer | 30–45 minutes | **about 60–90 minutes** (can be split into two sittings; save in between) |
+| Model, criteria, generation settings, programs | — | **unchanged** |
+
+The original 50 beginnings are kept, and 50 new ones are added. The 10 new "wording not in training" beginnings come from 10 further test patterns, and each was checked: none of them starts a training question.
+
+### R1. Copy the new files (File Explorer)
+
+Copy **everything inside** the `day13` folder of the new `day13.zip` into `llm_home`, and choose **"Replace the files in the destination"**. These files are replaced:
+- `src\evaluation.py`;
+- `scripts\day13_final_eval.py` and `scripts\day13_score_summary.py`;
+- `tests\test_evaluation.py`;
+- `prompts\day13_eval_prompts.csv`;
+- both walkthroughs.
+
+Also use the **new `day14.zip`**, not the earlier one: Day 14 was updated to work with any number of beginnings.
+
+### R2. Remove the old results (VS Code terminal, `llm_home`)
+
+```powershell
+git rm "docs/day13/scores/*.xlsx"
+git rm docs/DAY13_EVALUATION.md docs/DAY13_EVALUATION_JA.md docs/figures/day13_human_scores.png
+```
+
+- The old score files **must** go first. Part A refuses to make a new scoring sheet while scores for the old sheet exist; this protects scored work from being overwritten by accident.
+- All other Day 13 outputs keep their names and are **overwritten** by part A: `scoring_sheet.xlsx`, `scoring_key.json`, `generations.csv`, `auto_results.json`, `DAY13_AUTO_EVALUATION.md` and `day13_perplexity.png`.
+
+### R3. Run Day 13 again
+
+Follow **Step 3 to Step 9 below** as before; Steps 1–2 are already done, since `openpyxl` is installed. Two differences:
+- the terminal shows `Beginnings: 100` and `Scoring sheet: ... (200 outputs)`;
+- send the **new** `scoring_sheet.xlsx` to the team, with the new scoring guide (it says 200 sentences).
+
+### R4. Record and commit
+
+- In `docs\DECISIONS.md`, **replace** the old D13 entry with the new numbers. Don't add a second D13.
+- `run_log.md` keeps both runs, because it's a log of what happened.
+- Commit message: `Day 13 v2: 100 beginnings, 200 scored outputs (replaces the first Day 13 results)`.
+
+After the push, the files on GitHub show only version 2. Git still keeps the old versions in its history. That's normal, and it isn't visible unless someone opens an old commit.
+
 ## What Day 13 does, and why
 
 Day 12 produced the final model, `runs\day12\main_s44\best.pt`. Today we evaluate it **exactly as the task 6 document says**. That document was written before any training, so the criteria were not chosen to suit the results.
@@ -19,32 +67,32 @@ Day 13 has two parts:
    - uniform guessing (about 1,674);
    - the untrained model;
    - a **counting baseline**, the bigram model. It predicts the next token by counting which token followed the previous one in the training text, and it uses nothing else. The gap between it and our model shows what the Transformer gains by reading the whole beginning of the sentence.
-2. **A2–A5 on 50 fixed beginnings** (task 6, Table 7):
+2. **A2–A5 on 100 fixed beginnings** (the kinds of task 6, Table 7, with every count doubled):
 
    | Kind | Count |
    | --- | --- |
-   | Department or branch | 10 |
-   | Item | 10 |
-   | Count or rank | 10 |
-   | Wording not in training | 10 |
-   | Key term variants | 5 |
-   | Out of scope | 5 |
+   | Department or branch | 20 |
+   | Item | 20 |
+   | Count or rank | 20 |
+   | Wording not in training | 20 |
+   | Key term variants | 10 |
+   | Out of scope | 10 |
 
    Generation uses:
    - two methods: greedy + limits, and sampling with a fixed seed;
    - at most 40 tokens;
    - **both** `best.pt` and `last.pt` (task 6, 6-2).
 
-   The 10 "wording not in training" beginnings come from test sentence patterns. The script checks that none of them starts a training question.
+   The 20 "wording not in training" beginnings come from test sentence patterns. The script checks that none of them starts a training question.
 3. **Three extra automatic checks** for the errors you saw on Day 12:
    - **Wrong unit:** an item followed by a unit that never follows it in the training questions, e.g. 勤続年数が300万円. The allowed units are **learned from the training questions**, not typed by hand.
    - **Broken number:** a digit run longer than any in the training questions, e.g. 30000100.
    - **Unseen value (reference):** a number with its unit that no training question contains, e.g. 30000万円.
 
    Before these checks are used on the model, they are run on the 4,553 **real test questions**: all three must find (almost) nothing there. So a flag on a generated sentence is a real problem, not a false alarm. On my copy of the data: 0, 0 and 0.
-4. **The scoring sheet** (`docs\day13\scoring_sheet.xlsx`). It holds the 100 outputs of the final model (50 beginnings × 2 methods), **shuffled, with the method hidden** (task 6, 6-4).
+4. **The scoring sheet** (`docs\day13\scoring_sheet.xlsx`). It holds the 200 outputs of the final model (100 beginnings × 2 methods), **shuffled, with the method hidden** (task 6, 6-4).
 
-**Part B: scored by people.** Two or more team members score the 100 outputs **separately**, in their own copy of the sheet, from 1 to 5:
+**Part B: scored by people.** Two or more team members score the 200 outputs **separately**, in their own copy of the sheet, from 1 to 5:
 - H1 correct Japanese;
 - H2 natural;
 - H3 makes sense;
@@ -56,10 +104,10 @@ They also add problem-type codes. Then a second script reads all the copies, che
 
 | File | What |
 | --- | --- |
-| `src\evaluation.py` | the 50 beginnings loader; the wrong-unit, broken-number and unseen-value checks; the bigram baseline; agreement and Cohen's kappa; writing and reading the Excel scoring sheet |
+| `src\evaluation.py` | the beginnings loader; the wrong-unit, broken-number and unseen-value checks; the bigram baseline; agreement and Cohen's kappa; writing and reading the Excel scoring sheet |
 | `scripts\day13_final_eval.py` | part A |
 | `scripts\day13_score_summary.py` | part B: reads the scores, writes the final evaluation table |
-| `prompts\day13_eval_prompts.csv` | the 50 fixed beginnings with their kind |
+| `prompts\day13_eval_prompts.csv` | the 100 fixed beginnings with their kind |
 | `tests\test_evaluation.py` | 7 new tests |
 
 ### Outputs
@@ -70,7 +118,7 @@ They also add problem-type codes. Then a second script reads all the copies, che
 | `docs\figures\day13_perplexity.png` | test perplexity of the model against the references |
 | `docs\day13\scoring_sheet.xlsx` | the sheet to hand to the scorers |
 | `docs\day13\scoring_key.json` | which method made each scored output (**do not show the scorers**) |
-| `docs\day13\generations.csv` | all 200 outputs with their checks (opens in Excel) |
+| `docs\day13\generations.csv` | all 400 outputs (best.pt and last.pt) with their checks (opens in Excel) |
 | `docs\day13\auto_results.json` | part A's numbers; part B reads them |
 | `docs\day13\scores\scores_<initials>.xlsx` | one filled-in copy per scorer |
 | `docs\DAY13_EVALUATION.md` | **the final evaluation table** (part B) |
@@ -112,7 +160,7 @@ Expected: **`81 passed`** (74 + 7 new).
 
 | No. | New test | What it proves |
 | --- | --- | --- |
-| 75 | `test_eval_prompt_list_matches_task6_table7` | the beginnings file has exactly 50 beginnings, with the counts per kind of task 6 Table 7 (10/10/10/10/5/5) |
+| 75 | `test_eval_prompt_list_matches_task6_table7_doubled` | the beginnings file has exactly 100 beginnings, with the counts per kind of task 6 Table 7 doubled (20/20/20/20/10/10) |
 | 76 | `test_units_are_learned_from_the_training_questions` | the allowed units are learned from questions (年収 → 円, 勤続年数 → 年, 年齢 → 歳), and the longest item name wins (月平均残業時間 is not read as 残業時間) |
 | 77 | `test_wrong_unit_is_flagged_and_correct_units_are_not` | 勤続年数が300万円 and 年齢が30年 are flagged; correct questions are not; an item never seen with a unit is not judged; 30000万円 is an unseen value |
 | 78 | `test_broken_number_uses_the_longest_number_in_training` | the digit limit is measured from the questions (6, from 社員番号100003); 30000100 is flagged, 100003 is not |
@@ -127,11 +175,11 @@ Expected: **`81 passed`** (74 + 7 new).
 ```
 
 It takes about a minute. What you will see:
-1. `Beginnings: 50 (dept 10, item 10, count_rank 10, unseen 10, key_term 5, out_of_scope 5)`.
+1. `Beginnings: 100 (dept 20, item 20, count_rank 20, unseen 20, key_term 10, out_of_scope 10)`.
 2. `--- A1 perplexity ---`: five lines (uniform, untrained, bigram, best.pt, last.pt), then the other two seeds as a reference.
 3. `Detectors on the 4553 real test questions (should be ~0): ...`.
 4. `--- A2-A5 on the fixed beginnings ---`: four lines (best.pt and last.pt, each with two methods).
-5. `Scoring sheet: ... (100 outputs)`.
+5. `Scoring sheet: ... (200 outputs)`.
 
 **Do not open `docs\DAY13_AUTO_EVALUATION.md` or `generations.csv` yet.** They show which method made each output, along with the automatic flags. If you read them before scoring, your own scores will be influenced. Score first (Step 6), then read.
 
@@ -153,7 +201,7 @@ Rules for every scorer (also on the first sheet of the file, in Japanese and Eng
 - do not change the beginnings or the texts. Sorting or filtering the rows is fine, because rows are matched by ID;
 - save as **.xlsx** (Ctrl+S). Do not save as CSV.
 
-It takes about **30–45 minutes** per person for 100 outputs.
+It takes about **60–90 minutes** per person for 200 outputs. It can be split into two sittings: save, close, and continue later.
 
 ## Step 6. Score
 
@@ -212,10 +260,10 @@ Add to `docs\DECISIONS.md` with your numbers:
 - Final model runs/day12/main_s44/best.pt, evaluated with the task 6 criteria (unchanged).
 - A1 test perplexity <x.xx> (validation <x.xx>); untrained <n>; bigram counting baseline <x.xx>.
   The test text was used here for the first time.
-- 50 fixed beginnings x 2 methods: finished <x> % / <x> %, repetitive <x> % / <x> %, distinct-2 <x.xx> / <x.xx>.
+- 100 fixed beginnings x 2 methods: finished <x> % / <x> %, repetitive <x> % / <x> %, distinct-2 <x.xx> / <x.xx>.
   Extra checks (0 false alarms on the real test questions): wrong unit <x> % / <x> %, broken number <x> % / <x> %,
   unseen value <x> % / <x> %. last.pt: wrong unit <x> % / <x> %, copy <x> % / <x> %.
-- Human scoring (<n> scorers, 100 outputs, method hidden): H1 <x.xx>, H2 <x.xx>, H3 <x.xx>, H4 <x.xx>;
+- Human scoring (<n> scorers, 200 outputs, method hidden): H1 <x.xx>, H2 <x.xx>, H3 <x.xx>, H4 <x.xx>;
   H3 <= 2: <x> %; agreement within 1 point <x>-<x> %, kappa <x.xx>-<x.xx>.
 - <N> of <M> guidelines met. Main weakness: <e.g. item + unit combinations (wrong unit x %, H4 x.xx)>.
 - Task 11 complete.
@@ -270,10 +318,10 @@ If the scoring takes a few days because teammates need time, send part A first (
 状況: 予定通り終わった(今週の予定: 最終の評価を行い、評価の表を作る)
 内容: 作業6で決めた評価の方法と基準(変更なし)で、最終のモデルを評価した。
       テスト用のデータを初めて使い、パープレキシティを、学習前のモデルと、単純に数える方法
-      (直前の1語だけから次を予測する方法)と比べた。固定の50の書き出しと2つの生成方法で、
+      (直前の1語だけから次を予測する方法)と比べた。固定の100の書き出しと2つの生成方法で、
       完結率・繰り返し率・distinct-2 などを測り、Day 12 で見つかった誤り(項目と単位が合わない、
       壊れた数字)を数える自動の確認も加えた(本物のテスト用の質問では誤検出0件)。
-      最終のモデルの出力100件を、生成方法を隠して順番をばらばらにし、2人以上が別々に
+      最終のモデルの出力200件を、生成方法を隠して順番をばらばらにし、2人以上が別々に
       1〜5点で採点し、採点者の一致率も計算した。合格の目安と比べた最終の評価の表を作った。
       自動テスト7項目を追加し、合計81項目すべて合格。課題11はこれで完了。
 証拠: docs/DAY13_AUTO_EVALUATION.md、docs/DAY13_EVALUATION.md、docs/figures/day13_*.png

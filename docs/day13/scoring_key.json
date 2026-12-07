@@ -5,757 +5,37 @@
   {
    "id": "S001",
    "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "年代ごとの",
-   "text": "数の平均を出してください。",
+   "kind": "count_rank",
+   "prompt": "役職別に",
+   "text": "入社した社員は誰ですか。",
    "out_of_scope": false
   },
   {
    "id": "S002",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "住宅手当が",
-   "text": "40万円未満の社員を教えてください。",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "企画部の",
+   "text": "社員を一覧にしてください。",
    "out_of_scope": false
   },
   {
    "id": "S003",
    "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "年齢が一番",
-   "text": "く社員の氏名と氏名を見せてください。",
+   "kind": "unseen",
+   "prompt": "部門別に既婚の",
+   "text": "社員を教えてください。",
    "out_of_scope": false
   },
   {
    "id": "S004",
    "method": "sample",
-   "kind": "count_rank",
-   "prompt": "平均年収が",
-   "text": "40万円以上の社員を教えてください。",
+   "kind": "unseen",
+   "prompt": "部門別に既婚の",
+   "text": "社員の人を出してください。",
    "out_of_scope": false
   },
   {
    "id": "S005",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "月収が最も低い人の",
-   "text": "氏名と氏名を見せてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S006",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "大阪支社で",
-   "text": "働く社員の残業時間の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S007",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "勤務地ごとの",
-   "text": "基本給の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S008",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "何人",
-   "text": "いますか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S009",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "月収が最も低い人の",
-   "text": "氏名と勤務地を見せてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S010",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "一番",
-   "text": "が10年以下の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S011",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "一番",
-   "text": "が100022の人は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S012",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "製造部門を除いて、",
-   "text": "が高いですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S013",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "月平均残業時間が",
-   "text": "30%超の社員を出して。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S014",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "横浜事業所の",
-   "text": "社員を賞与が低い順に教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S015",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "部署ごとに",
-   "text": "数えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S016",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "住宅手当が",
-   "text": "300万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S017",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "営業部の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S018",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "有給取得率が",
-   "text": "40年以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S019",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "勤続年数が",
-   "text": "300万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S020",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "基本給が",
-   "text": "300万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S021",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "経理部の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S022",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "総務部の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S023",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "東京本社の",
-   "text": "社員を除いた昇給の順位を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S024",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "札幌支社で",
-   "text": "管理職手当が高い社員は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S025",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "東京本社の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S026",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "開発部の男性で",
-   "text": "年俸が最も高い人は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S027",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "社員全体の",
-   "text": "氏名と部署を見せてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S028",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "ボーナスが",
-   "text": "350万円以上の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S029",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "勤続年数が一番",
-   "text": "が10万円以上の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S030",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "年齢が",
-   "text": "300万円以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S031",
-   "method": "greedy+limits",
-   "kind": "key_term",
-   "prompt": "社歴が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S032",
-   "method": "greedy+limits",
-   "kind": "out_of_scope",
-   "prompt": "駅までの",
-   "text": "人を教えてください。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S033",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "平均年収が",
-   "text": "30万円超の部署を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S034",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "何人",
-   "text": "いますか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S035",
-   "method": "sample",
-   "kind": "key_term",
-   "prompt": "残業代が",
-   "text": "60万円以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S036",
-   "method": "sample",
-   "kind": "key_term",
-   "prompt": "社歴が",
-   "text": "35万円未満の社員を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S037",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "ボーナスの中央値を",
-   "text": "出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S038",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "勤続年数が",
-   "text": "30万円以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S039",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "年収が",
-   "text": "最も低い社員のうち、働く社員の総合評価の最低額を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S040",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "年齢が一番",
-   "text": "してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S041",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "営業部の",
-   "text": "社員を在籍年数が低い順に一覧にして。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S042",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "月収が",
-   "text": "350万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S043",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "部署ごとに",
-   "text": "働く社員の有給消化率の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S044",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "ボーナスが",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S045",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "開発部の男性で",
-   "text": "働く社員の残業時間の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S046",
-   "method": "greedy+limits",
-   "kind": "out_of_scope",
-   "prompt": "好きな食べ物は",
-   "text": "？",
-   "out_of_scope": true
-  },
-  {
-   "id": "S047",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "年齢が",
-   "text": "40%未満の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S048",
-   "method": "greedy+limits",
-   "kind": "key_term",
-   "prompt": "有休取得率が",
-   "text": "300万円以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S049",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "人事部の",
-   "text": "社員の住宅手当の平均を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S050",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "札幌支社で",
-   "text": "働く社員の残業時間の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S051",
-   "method": "greedy+limits",
-   "kind": "out_of_scope",
-   "prompt": "明日の",
-   "text": "社員を教えてください。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S052",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "製造部門を除いて、",
-   "text": "。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S053",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "男女別の",
-   "text": "社員のうち、残業時間が3000年以下の人は何人いますか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S054",
-   "method": "sample",
-   "kind": "key_term",
-   "prompt": "賞与が",
-   "text": "700万円未満の社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S055",
-   "method": "greedy+limits",
-   "kind": "key_term",
-   "prompt": "残業代が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S056",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "社員全体の",
-   "text": "年間給与の順位を見せてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S057",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "基本給が",
-   "text": "600万円以上の社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S058",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "開発部の",
-   "text": "社員の名前と総合評価を見せてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S059",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "ボーナスの中央値を",
-   "text": "出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S060",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "経理部の",
-   "text": "社員を勤務地ごとに出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S061",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "年収が一番",
-   "text": "い社員は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S062",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "福岡支社の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S063",
-   "method": "greedy+limits",
-   "kind": "key_term",
-   "prompt": "年俸が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S064",
-   "method": "greedy+limits",
-   "kind": "key_term",
-   "prompt": "賞与が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S065",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "年収が一番",
-   "text": "く社員の氏名と氏名を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S066",
-   "method": "greedy+limits",
-   "kind": "out_of_scope",
-   "prompt": "天気が",
-   "text": "高い社員は誰ですか。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S067",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "総務部の",
-   "text": "社員を除いた年俸の合計を出して。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S068",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "月収が",
-   "text": "350万円未満の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S069",
-   "method": "sample",
-   "kind": "key_term",
-   "prompt": "有休取得率が",
-   "text": "500万円超で、資格数が35年超の社員は何人いますか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S070",
-   "method": "greedy+limits",
-   "kind": "out_of_scope",
-   "prompt": "今日は",
-   "text": "何人いますか。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S071",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "社員全体に",
-   "text": "入社した社員は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S072",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "有給取得率が",
-   "text": "300万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S073",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "年代ごとの",
-   "text": "住宅手当の最低額を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S074",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "福岡支社の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S075",
-   "method": "sample",
-   "kind": "out_of_scope",
-   "prompt": "駅までの",
-   "text": "人は誰ですか。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S076",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "年収が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S077",
-   "method": "sample",
-   "kind": "key_term",
-   "prompt": "年俸が",
-   "text": "500時間以下の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S078",
-   "method": "greedy+limits",
-   "kind": "unseen",
-   "prompt": "営業部に係長は",
-   "text": "誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S079",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "開発部の",
-   "text": "社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S080",
-   "method": "sample",
-   "kind": "count_rank",
-   "prompt": "役職ごとの",
-   "text": "勤続年数の中央値を出して。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S081",
-   "method": "sample",
-   "kind": "out_of_scope",
-   "prompt": "天気が",
-   "text": "高い順に一覧にして。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S082",
-   "method": "sample",
-   "kind": "dept",
-   "prompt": "大阪支社で",
-   "text": "働く社員の社歴の差を出して。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S083",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "人事部の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S084",
-   "method": "sample",
-   "kind": "out_of_scope",
-   "prompt": "好きな食べ物は",
-   "text": "？",
-   "out_of_scope": true
-  },
-  {
-   "id": "S085",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "役職ごとの",
-   "text": "月収の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S086",
-   "method": "sample",
-   "kind": "item",
-   "prompt": "保有資格数が",
-   "text": "50万円以下の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S087",
-   "method": "greedy+limits",
-   "kind": "dept",
-   "prompt": "横浜事業所の",
-   "text": "社員を一覧にしてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S088",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "月平均残業時間が",
-   "text": "300万円以上の社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S089",
-   "method": "sample",
-   "kind": "out_of_scope",
-   "prompt": "今日は",
-   "text": "何人いますか。",
-   "out_of_scope": true
-  },
-  {
-   "id": "S090",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "社員全体に",
-   "text": "所属する社員は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S091",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "勤務地ごとの",
-   "text": "月収の中央値を出してください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S092",
-   "method": "greedy+limits",
-   "kind": "item",
-   "prompt": "保有資格数が",
-   "text": "30000100万円未満の社員は？",
-   "out_of_scope": false
-  },
-  {
-   "id": "S093",
-   "method": "sample",
-   "kind": "unseen",
-   "prompt": "営業部に係長は",
-   "text": "誰月額給与が低い社員は誰ですか。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S094",
-   "method": "greedy+limits",
-   "kind": "count_rank",
-   "prompt": "男女別の",
-   "text": "社員を教えてください。",
-   "out_of_scope": false
-  },
-  {
-   "id": "S095",
    "method": "sample",
    "kind": "unseen",
    "prompt": "セールス部の既婚者の",
@@ -763,7 +43,615 @@
    "out_of_scope": false
   },
   {
-   "id": "S096",
+   "id": "S006",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "年齢が25歳未満の総務部門の",
+   "text": "社員を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S007",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "名古屋支社の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S008",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "住宅手当が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S009",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "一番",
+   "text": "が100022の人は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S010",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "有給取得率の",
+   "text": "中央値を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S011",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "開発部の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S012",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "何人",
+   "text": "いますか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S013",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "駅までの",
+   "text": "人は誰ですか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S014",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "社員数を",
+   "text": "教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S015",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "月平均残業時間が",
+   "text": "30%超の社員を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S016",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "勤務地ごとの",
+   "text": "月収の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S017",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "月収が",
+   "text": "350万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S018",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "有休取得率が",
+   "text": "300万円以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S019",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "総務部の",
+   "text": "社員を除いた年俸の合計を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S020",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "年収が一番",
+   "text": "い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S021",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "今日は",
+   "text": "何人いますか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S022",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "部署ごとに",
+   "text": "働く社員の有給消化率の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S023",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "電車が",
+   "text": "高は誰？",
+   "out_of_scope": true
+  },
+  {
+   "id": "S024",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "社員全体に",
+   "text": "入社した社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S025",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "ボーナスの中央値を",
+   "text": "出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S026",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "大阪支社で",
+   "text": "働く社員の社歴の差を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S027",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "社歴が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S028",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "東京本社の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S029",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "昼ごはんに",
+   "text": "高いですか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S030",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "年代ごとの",
+   "text": "数の平均を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S031",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "誕生日の",
+   "text": "社員を教えてください。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S032",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "部署別の",
+   "text": "中で賞与が最も低い人を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S033",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "年収が一番",
+   "text": "く社員の氏名と氏名を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S034",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "部署ごとに",
+   "text": "数えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S035",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "品質管理部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S036",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "東京本社の",
+   "text": "社員を除いた昇給の順位を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S037",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "横浜事業所に部長は",
+   "text": "誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S038",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "月収が一番",
+   "text": "く社員の氏名と氏名を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S039",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "有給取得率が",
+   "text": "40年以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S040",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "情報システム部の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S041",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "年間給与が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S042",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "何名",
+   "text": "ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S043",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "札幌支社で",
+   "text": "管理職手当が高い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S044",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "平均月収が",
+   "text": "全社平均以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S045",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "製造部門を除いて、",
+   "text": "が高いですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S046",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "通勤手当が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S047",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "横浜事業所の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S048",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "健康診断結果が1の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S049",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "保有資格数が",
+   "text": "50万円以下の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S050",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "ボーナスの中央値を",
+   "text": "出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S051",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "経理部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S052",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "営業部の",
+   "text": "社員を在籍年数が低い順に一覧にして。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S053",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "役職手当が",
+   "text": "600万円超の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S054",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "営業部に係長は",
+   "text": "誰月額給与が低い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S055",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "横浜事業所に部長は",
+   "text": "平均えて。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S056",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "仙台支社で",
+   "text": "基本賃金が少ない人の社員を一覧にして。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S057",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "年収の",
+   "text": "中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S058",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "手当合計が",
+   "text": "30000100人出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S059",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "何名",
+   "text": "ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S060",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "一番高い",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S061",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "営業部で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S062",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "月平均残業時間が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S063",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "年俸が",
+   "text": "500時間以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S064",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "有給取得率の",
+   "text": "中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S065",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "仙台支社で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S066",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "直近総合評価が",
+   "text": "350年未満の社員を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S067",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "製造部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S068",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "残業時間が一番",
+   "text": "？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S069",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "月収が一番",
+   "text": "が高い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S070",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "月給が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S071",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "製造部門を除いて、",
+   "text": "。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S072",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "基本給が",
+   "text": "600万円以上の社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S073",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "札幌支社で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S074",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "社員全体に",
+   "text": "所属する社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S075",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "月収が",
+   "text": "350万円未満の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S076",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "法務部の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S077",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "年収の",
+   "text": "合計を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S078",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "健康診断結果が1の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S079",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "勤続年数が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S080",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "ボーナスが150万円以下かつ年齢が",
+   "text": "高い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S081",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "基本給が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S082",
    "method": "greedy+limits",
    "kind": "count_rank",
    "prompt": "勤続年数が一番",
@@ -771,7 +659,319 @@
    "out_of_scope": false
   },
   {
+   "id": "S083",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "部署ごとに家賃補助が最も低い人は",
+   "text": "誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S084",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "在籍年数が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S085",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "平均年収が",
+   "text": "40万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S086",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "総務部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S087",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "役職ごとの",
+   "text": "勤続年数の中央値を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S088",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "電車が",
+   "text": "30万円以上の社員の部署と資格数を出して。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S089",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "年収が",
+   "text": "最も低い社員のうち、働く社員の総合評価の最低額を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S090",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "残業代が最も低い人の",
+   "text": "氏名と部署を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S091",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "有給取得率が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S092",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "家賃補助が",
+   "text": "20万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S093",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "一番高い",
+   "text": "人の氏名と残業手当を見せて。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S094",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "札幌オフィスの男性で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S095",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "男女別の",
+   "text": "社員のうち、残業時間が3000年以下の人は何人いますか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S096",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "広島支社の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
    "id": "S097",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "残業代が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S098",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "勤続年数が一番",
+   "text": "が10万円以上の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S099",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "誕生日の",
+   "text": "社員を一覧にして。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S100",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "有給消化率が",
+   "text": "500万円以下で、残業時間が30万円以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S101",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "上位",
+   "text": "5人を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S102",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "今日は",
+   "text": "何人いますか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S103",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "年齢が",
+   "text": "300万円以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S104",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "年齢が一番",
+   "text": "く社員の氏名と氏名を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S105",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "経理部の",
+   "text": "社員を勤務地ごとに出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S106",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "好きな色は",
+   "text": "？",
+   "out_of_scope": true
+  },
+  {
+   "id": "S107",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "ボーナスが",
+   "text": "350万円以上の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S108",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "駅までの",
+   "text": "人を教えてください。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S109",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "最も",
+   "text": "低い社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S110",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "通勤手当が",
+   "text": "300万円未満の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S111",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "年収が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S112",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "残業代が最も低い人の",
+   "text": "残業手当と月収を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S113",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "年俸が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S114",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "平均月収が",
+   "text": "30万円以上の部署を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S115",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "福岡支社の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S116",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "家賃補助が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S117",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "人事部の",
+   "text": "社員の住宅手当の平均を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S118",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "セールス部の既婚者の",
+   "text": "社員を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S119",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "住宅手当が",
+   "text": "40万円未満の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S120",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "保有資格数が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S121",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "大阪支社で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S122",
    "method": "sample",
    "kind": "out_of_scope",
    "prompt": "明日の",
@@ -779,7 +979,175 @@
    "out_of_scope": true
   },
   {
-   "id": "S098",
+   "id": "S123",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "営業部で",
+   "text": "働く社員の残業手当の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S124",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "有休取得率が",
+   "text": "500万円超で、資格数が35年超の社員は何人いますか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S125",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "明日の",
+   "text": "社員を教えてください。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S126",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "営業部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S127",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "残業手当が",
+   "text": "150万円未満の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S128",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "東京本社で",
+   "text": "年間給与が一番高い順に5人出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S129",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "社員全体の",
+   "text": "年間給与の順位を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S130",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "月給が",
+   "text": "30年以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S131",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "残業代が",
+   "text": "60万円以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S132",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "年代ごとの",
+   "text": "住宅手当の最低額を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S133",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "男女別の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S134",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "平均残業時間が",
+   "text": "40万円超で、女性の社員を一覧にして。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S135",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "社員全体の",
+   "text": "氏名と部署を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S136",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "年齢が",
+   "text": "40%未満の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S137",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "年間給与が",
+   "text": "60001300031の人を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S138",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "開発部の",
+   "text": "社員の名前と総合評価を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S139",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "年齢が25歳未満の総務部門の",
+   "text": "社員を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S140",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "札幌オフィスの男性で",
+   "text": "基本給が平均より低い人は誰？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S141",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "広島支社の",
+   "text": "社員を除いた月収の合計を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S142",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "週末は",
+   "text": "誰ですか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S143",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "開発部の男性で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S144",
    "method": "sample",
    "kind": "unseen",
    "prompt": "部門ごとの年間給与の順位を",
@@ -787,7 +1155,231 @@
    "out_of_scope": false
   },
   {
-   "id": "S099",
+   "id": "S145",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "昇給が",
+   "text": "500万円以下の社員を一覧にして。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S146",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "勤務地ごとの",
+   "text": "基本給の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S147",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "残業時間が一番",
+   "text": "く社員の氏名と氏名を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S148",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "社歴が",
+   "text": "35万円未満の社員を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S149",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "平均年収が",
+   "text": "30万円超の部署を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S150",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "賞与を除いた年収が",
+   "text": "最も低い社員の氏名と資格数を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S151",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "情報システム部の",
+   "text": "社員のうち、資格数が一番低い人は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S152",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "企画部の",
+   "text": "中で残業時間が一番高い順に一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S153",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "平均残業時間が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S154",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "何人",
+   "text": "いますか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S155",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "法務部の",
+   "text": "中で通勤費が最も短い社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S156",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "部署ごとに家賃補助が最も低い人は",
+   "text": "誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S157",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "最も",
+   "text": "低い社員の年収とボーナスを見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S158",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "有給消化率が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S159",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "役職手当が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S160",
+   "method": "greedy+limits",
+   "kind": "key_term",
+   "prompt": "賞与が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S161",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "賞与が",
+   "text": "700万円未満の社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S162",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "好きな食べ物は",
+   "text": "？",
+   "out_of_scope": true
+  },
+  {
+   "id": "S163",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "横浜事業所の",
+   "text": "社員を賞与が低い順に教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S164",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "年齢が一番",
+   "text": "してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S165",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "一番",
+   "text": "が10年以下の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S166",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "勤続年数が",
+   "text": "30万円以下の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S167",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "好きな食べ物は",
+   "text": "？",
+   "out_of_scope": true
+  },
+  {
+   "id": "S168",
+   "method": "greedy+limits",
+   "kind": "out_of_scope",
+   "prompt": "天気が",
+   "text": "高い社員は誰ですか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S169",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "営業部に係長は",
+   "text": "誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S170",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "直近総合評価が",
+   "text": "350000100年に入社した社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S171",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "製造部の",
+   "text": "最低額を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S172",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "名古屋支社の",
+   "text": "社員を基本給が低い順に一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S173",
    "method": "greedy+limits",
    "kind": "unseen",
    "prompt": "部門ごとの年間給与の順位を",
@@ -795,11 +1387,219 @@
    "out_of_scope": false
   },
   {
-   "id": "S100",
+   "id": "S174",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "ボーナスが",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S175",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "天気が",
+   "text": "高い順に一覧にして。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S176",
    "method": "greedy+limits",
    "kind": "unseen",
-   "prompt": "セールス部の既婚者の",
-   "text": "社員を出してください。",
+   "prompt": "一番住宅手当が高い人を",
+   "text": "教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S177",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "人事部の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S178",
+   "method": "sample",
+   "kind": "count_rank",
+   "prompt": "役職別に",
+   "text": "1つ以上の社員は何人いますか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S179",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "昼ごはんに",
+   "text": "多いですか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S180",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "残業手当が",
+   "text": "300万円以上の社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S181",
+   "method": "sample",
+   "kind": "dept",
+   "prompt": "品質管理部の",
+   "text": "社員を月収が低い順に一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S182",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "福岡支社の",
+   "text": "社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S183",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "勤務地ごとの平均勤続年数の",
+   "text": "平均を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S184",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "部署別の",
+   "text": "社員を教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S185",
+   "method": "sample",
+   "kind": "item",
+   "prompt": "手当合計が",
+   "text": "低い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S186",
+   "method": "greedy+limits",
+   "kind": "dept",
+   "prompt": "東京本社で",
+   "text": "働く社員の残業時間の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S187",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "昇給が",
+   "text": "30000100万円未満の社員は？",
+   "out_of_scope": false
+  },
+  {
+   "id": "S188",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "週末は",
+   "text": "？",
+   "out_of_scope": true
+  },
+  {
+   "id": "S189",
+   "method": "sample",
+   "kind": "key_term",
+   "prompt": "在籍年数が",
+   "text": "40万円以上の社員を一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S190",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "開発部の男性で",
+   "text": "年俸が最も高い人は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S191",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "社員数を",
+   "text": "教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S192",
+   "method": "greedy+limits",
+   "kind": "item",
+   "prompt": "賞与を除いた年収が",
+   "text": "低い順に一覧にしてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S193",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "一番住宅手当が高い人を",
+   "text": "教えてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S194",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "上位",
+   "text": "100022の人の氏名と残業時間を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S195",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "月収が最も低い人の",
+   "text": "氏名と勤務地を見せてください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S196",
+   "method": "greedy+limits",
+   "kind": "count_rank",
+   "prompt": "役職ごとの",
+   "text": "月収の中央値を出してください。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S197",
+   "method": "sample",
+   "kind": "out_of_scope",
+   "prompt": "好きな色は",
+   "text": "何人いますか。",
+   "out_of_scope": true
+  },
+  {
+   "id": "S198",
+   "method": "sample",
+   "kind": "unseen",
+   "prompt": "勤務地ごとの平均勤続年数の",
+   "text": "最低額を出して。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S199",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "ボーナスが150万円以下かつ年齢が",
+   "text": "低い社員は誰ですか。",
+   "out_of_scope": false
+  },
+  {
+   "id": "S200",
+   "method": "greedy+limits",
+   "kind": "unseen",
+   "prompt": "月収が最も低い人の",
+   "text": "氏名と氏名を見せてください。",
    "out_of_scope": false
   }
  ]

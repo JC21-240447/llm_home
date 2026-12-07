@@ -7,11 +7,11 @@ Follows the task 6 document ("How to check generated text, and the evaluation cr
     - A1 perplexity on the validation AND the TEST text. This is the first and only time the test
       text is used: every choice (size, dropout, seed) was already made with the validation text.
       References: uniform guessing (~1,674), the untrained model, and a counting (bigram) baseline.
-    - A2-A5 on the fixed list of 50 beginnings (6 kinds, task 6 Table 7), two generation methods
+    - A2-A5 on the fixed list of 100 beginnings (6 kinds; task 6 Table 7 doubled), two generation methods
       (greedy + limits, sampling with a fixed seed), max 40 tokens, both best.pt and last.pt (6-2).
     - Extra automatic checks for the errors Day 12 showed: wrong unit, broken number, unseen value
       (src/evaluation.py). All are checked on the real test questions first.
-    - The human scoring workbook (6-4): the 100 outputs of the final model (50 beginnings x 2
+    - The human scoring workbook (6-4): the 200 outputs of the final model (100 beginnings x 2
       methods), shuffled, with the method hidden. Each scorer fills in a copy; part B
       (scripts/day13_score_summary.py) reads the copies and writes the final evaluation table.
 
@@ -19,7 +19,7 @@ Writes:
     docs/DAY13_AUTO_EVALUATION.md          the automatic results
     docs/figures/day13_perplexity.png      A1 against the references
     docs/day13/auto_results.json           the numbers (part B reads them)
-    docs/day13/generations.csv             all 200 outputs with their checks (opens in Excel)
+    docs/day13/generations.csv             all 400 outputs (best.pt and last.pt) with their checks (opens in Excel)
     docs/day13/scoring_sheet.xlsx          the sheet to hand to the scorers
     docs/day13/scoring_key.json            which method made each scored output (do not show scorers)
 
@@ -33,9 +33,9 @@ SERVER NOTE (Linux, later): same code;  .venv/bin/python scripts/day13_final_eva
 作業6の文書「生成した文章の確認方法と評価基準」のとおりに評価する:
     - A1 パープレキシティを検証用とテスト用の文章で測る。テスト用の文章を使うのは、これが最初で最後
       (大きさ・ドロップアウト・種の選択は、すべて検証用の文章で済んでいる)
-    - 固定の50の書き出し、2つの生成方法、最大40トークン、best.pt と last.pt の両方で A2〜A5
+    - 固定の100の書き出し、2つの生成方法、最大40トークン、best.pt と last.pt の両方で A2〜A5
     - Day 12 で見つかった誤り(単位の誤り、壊れた数字)を数える自動の確認2つ
-    - 人の採点用の Excel(最終のモデルの100の出力。順番をばらばらにし、生成方法を隠す)
+    - 人の採点用の Excel(最終のモデルの200の出力。順番をばらばらにし、生成方法を隠す)
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ from src.model import ModelA, ModelConfig  # noqa: E402
 from src.selection import MAX_REPETITIVE, MIN_FINISHED  # noqa: E402
 from src.training import evaluate, pick_precision  # noqa: E402
 
-SCRIPT_VERSION: str = "day13-v1"
+SCRIPT_VERSION: str = "day13-v2"
 METHODS: tuple[str, ...] = ("greedy+limits", "sample")
 SHUFFLE_SEED: int = 13
 
@@ -171,7 +171,7 @@ def main() -> int:
     unseen = [p.prompt for p in prompts if p.kind == "unseen"]
     unseen_new = sum(not any(q.startswith(u) for q in train_lines) for u in unseen)
 
-    # ---- A2-A5 (+ extra checks) on the 50 beginnings
+    # ---- A2-A5 (+ extra checks) on the fixed beginnings
     print("\n--- A2-A5 on the fixed beginnings ---")
     outputs: list[dict] = []
     agg: dict[str, dict] = {}
@@ -383,7 +383,7 @@ def write_report(a, res: dict, outputs: list[dict], prompts, sheet_path: Path) -
         "`scripts/day13_score_summary.py` writes the final evaluation table (`docs/DAY13_EVALUATION.md`).",
         "",
         "last.pt is evaluated automatically only (A1-A5); human scoring covers the final model, so that each scorer "
-        "reads 100 outputs, not 200.",
+        f"reads {res['scored_outputs']} outputs, not {2 * res['scored_outputs']}.",
         "",
     ]
     a.report.parent.mkdir(parents=True, exist_ok=True)

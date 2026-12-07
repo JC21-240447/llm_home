@@ -3,7 +3,7 @@ Model A の最終評価の道具(Day 13): 作業6の項目のうち、生成だ�
 
 ==========================  ENGLISH  ==========================
 
-1. The fixed list of ~50 beginnings, by kind (task 6, Table 7).
+1. The fixed list of 100 beginnings, by kind (the kinds and proportions of task 6, Table 7, doubled).
 2. Two extra automatic problem detectors, added after Day 12 showed these errors:
      - WRONG UNIT (problem type "wrong term use"): an item followed by a value in a unit that
        never follows that item in the training questions, e.g. 勤続年数が300万円 (years of
@@ -24,7 +24,7 @@ SERVER NOTE: plain Python + NumPy (+ openpyxl for the workbook); identical on Wi
 
 ==========================  日本語  ==========================
 
-1. 固定の約50の書き出し(種類つき、作業6の表7)
+1. 固定の100の書き出し(種類つき。作業6の表7の種類と割合のまま、数を2倍にした)
 2. Day 12 で見つかった誤りを数える、自動の確認2つ:
      - 単位の誤り(問題の種類「用語の誤り」): 項目のあとに、学習用の質問でその項目に一度も
        続かない単位の値が来る(例: 勤続年数が300万円)。使える単位は手で書かず学習用の質問から
@@ -49,13 +49,13 @@ import numpy as np
 # ----------------------------------------------------------------------------- 1. the fixed beginnings
 
 PROMPT_KINDS: dict[str, tuple[str, str, int]] = {
-    # kind: (English name, Japanese name, count in task 6 Table 7)
-    "dept": ("Department or branch", "部署・勤務地で始まる", 10),
-    "item": ("Item", "項目で始まる", 10),
-    "count_rank": ("Count or rank", "人数・順位を聞く", 10),
-    "unseen": ("Wording not in training", "学習にない言い方", 10),
-    "key_term": ("Key term variant", "用語とその言い換え", 5),
-    "out_of_scope": ("Out of scope", "対象外", 5),
+    # kind: (English name, Japanese name, count): task 6 Table 7 doubled (10/10/10/10/5/5 -> 20/20/20/20/10/10)
+    "dept": ("Department or branch", "部署・勤務地で始まる", 20),
+    "item": ("Item", "項目で始まる", 20),
+    "count_rank": ("Count or rank", "人数・順位を聞く", 20),
+    "unseen": ("Wording not in training", "学習にない言い方", 20),
+    "key_term": ("Key term variant", "用語とその言い換え", 10),
+    "out_of_scope": ("Out of scope", "対象外", 10),
 }
 
 

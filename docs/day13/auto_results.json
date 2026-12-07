@@ -1,6 +1,6 @@
 {
- "script": "day13-v1",
- "date": "2026-11-19 01:12",
+ "script": "day13-v2",
+ "date": "2026-12-08 08:04",
  "machine": "home",
  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
  "final": {
@@ -73,38 +73,38 @@
   "best.pt|greedy+limits": {
    "finished": 1.0,
    "repetitive": 0.0,
-   "distinct2": 0.19817073170731708,
-   "copy": 0.04,
-   "wrong_unit": 0.14,
+   "distinct2": 0.1259600614439324,
+   "copy": 0.06,
+   "wrong_unit": 0.1,
    "broken_number": 0.14,
-   "unseen_value": 0.3
+   "unseen_value": 0.26
   },
   "best.pt|sample": {
    "finished": 1.0,
    "repetitive": 0.0,
-   "distinct2": 0.3784530386740331,
-   "copy": 0.0,
-   "wrong_unit": 0.18,
-   "broken_number": 0.0,
-   "unseen_value": 0.16
+   "distinct2": 0.2861111111111111,
+   "copy": 0.02,
+   "wrong_unit": 0.13,
+   "broken_number": 0.01,
+   "unseen_value": 0.1
   },
   "last.pt|greedy+limits": {
    "finished": 1.0,
    "repetitive": 0.0,
-   "distinct2": 0.21614583333333334,
-   "copy": 0.1,
-   "wrong_unit": 0.08,
+   "distinct2": 0.16371077762619374,
+   "copy": 0.08,
+   "wrong_unit": 0.06,
    "broken_number": 0.02,
    "unseen_value": 0.04
   },
   "last.pt|sample": {
    "finished": 1.0,
    "repetitive": 0.0,
-   "distinct2": 0.4213075060532688,
+   "distinct2": 0.31789737171464333,
    "copy": 0.12,
-   "wrong_unit": 0.14,
+   "wrong_unit": 0.1,
    "broken_number": 0.0,
-   "unseen_value": 0.14
+   "unseen_value": 0.13
   }
  },
  "calibration": {
@@ -116,14 +116,14 @@
   "items_learned": 45
  },
  "prompt_counts": {
-  "dept": 10,
-  "item": 10,
-  "count_rank": 10,
-  "unseen": 10,
-  "key_term": 5,
-  "out_of_scope": 5
+  "dept": 20,
+  "item": 20,
+  "count_rank": 20,
+  "unseen": 20,
+  "key_term": 10,
+  "out_of_scope": 10
  },
- "unseen_never_in_training": 10,
+ "unseen_never_in_training": 20,
  "methods": {
   "greedy+limits": {
    "method": "greedy",
@@ -150,7 +150,7 @@
    "name": "sample"
   }
  },
- "scored_outputs": 100,
+ "scored_outputs": 200,
  "guidelines": {
   "min_finished": 0.9,
   "max_repetitive": 0.05

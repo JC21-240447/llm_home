@@ -45,7 +45,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from src.evaluation import (H_ITEMS, PROBLEM_TYPES, PROMPT_KINDS, Score, ScoreFileError, ScoringRow,  # noqa: E402
                             agreement_within_one, cohen_kappa, mean, read_scores)
 
-SCRIPT_VERSION: str = "day13-v1"
+SCRIPT_VERSION: str = "day13-v2"
 MIN_H_MEAN: float = 3.5
 MAX_H3_LOW: float = 0.10
 MIN_AGREEMENT: float = 0.70
@@ -232,7 +232,7 @@ def write_report(a, key, auto, names, scorers, per_out, means, lows, agreement, 
         "",
         f"![human scores]({fig_rel})",
         "",
-        f"{len(key)} outputs of the final model (50 beginnings x 2 methods), shuffled, method hidden; each output's "
+        f"{len(key)} outputs of the final model ({len(key) // 2} beginnings x 2 methods), shuffled, method hidden; each output's "
         f"score is the mean over the scorers ({', '.join(names)}). H4 is not scored for out-of-scope beginnings.",
         "",
         "| Method | " + " | ".join(H_NAMES[h] for h in H_ITEMS) + " | H3 <= 2 |",

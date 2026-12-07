@@ -3,6 +3,49 @@
 **マシン:** 自宅ノートPC(RTX 4060 Laptop)。**リポジトリ:** `JC21-240447/llm_home`。**フォルダー:** `C:\Users\Merrick\Desktop\llm_home`。
 **作業計画:** 作業11「LLMの学習、動作確認、生成結果の評価」が **今日完了** する(Day 11 = 大きさを決める、Day 12 = 本番の学習、**Day 13 = 評価の表**)。最終の評価の表(`docs\DAY13_EVALUATION.md`)を書いてプッシュした時点で、作業11は完了です。
 
+## Day 13 のやり直し(バージョン2): 100の書き出し、200の採点
+
+これは Day 13 の2回目の実行です。**1回目の Day 13 の結果は、採点用のシートから後をすべて使いません。** 変わる所:
+
+| | 1回目 | バージョン2 |
+| --- | --- | --- |
+| 固定の書き出し | 50 | **100**(同じ6種類、それぞれの数を2倍: 20/20/20/20/10/10) |
+| チームが採点する出力 | 100 | **200**(100の書き出し × 2つの方法) |
+| 1人の採点時間 | 30〜45分 | **約60〜90分**(2回に分けてよい。途中で保存する) |
+| モデル、基準、生成の設定、プログラム | — | **変わらない** |
+
+元の50の書き出しはそのまま残し、新しく50を加えました。新しい「学習にない言い方」の10個は、さらに10のテスト用の文型から取り、どれも学習用の質問の書き出しにないことを確かめました。
+
+### R1. 新しいファイルをコピーする(エクスプローラー)
+
+新しい `day13.zip` の `day13` フォルダーの **中身すべて** を `llm_home` にコピーし、**「ファイルを置き換える」** を選びます。置き換わるファイル: `src\evaluation.py`、`scripts\day13_final_eval.py`、`scripts\day13_score_summary.py`、`tests\test_evaluation.py`、`prompts\day13_eval_prompts.csv`、説明2つ。
+
+Day 14 は前のものではなく、**新しい `day14.zip`** を使ってください(書き出しの数がいくつでも動くように直しました)。
+
+### R2. 古い結果を消す(VS Code のターミナル、`llm_home`)
+
+```powershell
+git rm "docs/day13/scores/*.xlsx"
+git rm docs/DAY13_EVALUATION.md docs/DAY13_EVALUATION_JA.md docs/figures/day13_human_scores.png
+```
+
+- 古い採点ファイルは **必ず** 先に消してください。古いシートの採点が残っていると、前半は新しい採点用のシートを作りません(採点済みのものを間違って上書きしないための安全装置です)。
+- 他の Day 13 の出力は同じ名前のまま、前半が **上書き** します: `scoring_sheet.xlsx`、`scoring_key.json`、`generations.csv`、`auto_results.json`、`DAY13_AUTO_EVALUATION.md`、`day13_perplexity.png`。
+
+### R3. Day 13 をもう一度実行する
+
+下の **手順3〜手順9** を前と同じように行います(手順1〜2 は済んでいます。`openpyxl` は入っています)。違いは2つ:
+- ターミナルに `Beginnings: 100` と `Scoring sheet: ... (200 outputs)` が出ます
+- チームには **新しい** `scoring_sheet.xlsx` を、新しい採点ガイド(200文と書いてあるもの)と一緒に送ります
+
+### R4. 記録してコミットする
+
+- `docs\DECISIONS.md` の古い D13 を、新しい数字で **書き換えます**(D13 を2つにしない)。
+- `run_log.md` は起きたことの記録なので、両方の実行が残ります。
+- コミットのメッセージ: `Day 13 v2: 100 beginnings, 200 scored outputs (replaces the first Day 13 results)`。
+
+プッシュの後、GitHub のファイルはバージョン2だけを示します。Git は古い版を履歴に残しますが、これは普通のことで、古いコミットを開かない限り見えません。
+
 ## Day 13 で行うこと、その理由
 
 Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。今日はこれを、**作業6の文書のとおりに** 評価します。その文書は学習の前に書いたので、基準を結果に合わせて選んだのではありません。
@@ -11,25 +54,25 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 
 **前半(A): プログラムで測る(約1分)**
 1. **テスト用の文章での A1 パープレキシティ。** テスト用の文章を使うのは **これが最初で最後** です。今までの選択(大きさ・ドロップアウト・種)はすべて検証用の文章だけで行ったので、テストの結果は「見たことのない文」への正直な値です。数字の意味が分かるように、3つの比べるものを付けます: でたらめに当てる場合(約1,674)、学習前のモデル、そして **単純に数える方法**(バイグラム: 学習用の文章で「直前のトークンの次に何が来たか」を数えるだけで次を予測する。それ以外は何も使わない)。これとの差が、文の書き出し全体を読む Transformer で得たものを示します。
-2. **固定の50の書き出しで A2〜A5**(作業6の表7): 部署・勤務地10、項目10、人数・順位10、学習にない言い方10、用語の言い換え5、対象外5。2つの生成方法(貪欲法+上限、種を固定したサンプリング)、最大40トークン、`best.pt` と `last.pt` の **両方**(作業6の 6-2)。「学習にない言い方」の10個はテスト用の文型から取り、学習用の質問の書き出しにないことをスクリプトが確かめます。
+2. **固定の100の書き出しで A2〜A5**(作業6の表7の種類のまま、数を2倍): 部署・勤務地20、項目20、人数・順位20、学習にない言い方20、用語の言い換え10、対象外10。2つの生成方法(貪欲法+上限、種を固定したサンプリング)、最大40トークン、`best.pt` と `last.pt` の **両方**(作業6の 6-2)。「学習にない言い方」の20個はテスト用の文型から取り、学習用の質問の書き出しにないことをスクリプトが確かめます。
 3. **Day 12 で見た誤りを数える、自動の確認3つ:**
    - **単位の誤り**: 項目のあとに、学習用の質問でその項目に一度も続かない単位が来る(例: 勤続年数が300万円)。使える単位は手で書かず、**学習用の質問から学びます**
    - **壊れた数字**: 学習用の質問のどれよりも長い数字の並び(例: 30000100)
    - **学習にない値(参考)**: どの学習用の質問にもない「数字+単位」(例: 30000万円)
 
    この3つは、まず **本物のテスト用の質問** 4,553件で実行し、(ほぼ)何も見つけないことを確かめます。なので、生成された文に付いた印は誤検出ではなく、本当の問題です(私の手元のデータでは 0、0、0)。
-4. **採点用のシート**(`docs\day13\scoring_sheet.xlsx`): 最終のモデルの100の出力(50の書き出し × 2つの方法)を、**順番をばらばらにし、生成方法を隠して**(作業6の 6-4)入れたもの。
+4. **採点用のシート**(`docs\day13\scoring_sheet.xlsx`): 最終のモデルの200の出力(100の書き出し × 2つの方法)を、**順番をばらばらにし、生成方法を隠して**(作業6の 6-4)入れたもの。
 
-**後半(B): 人が採点する。** チームの2人以上が、自分のシートのコピーで、100の出力を **別々に** H1〜H4(正しい日本語、自然さ、意味が分かる、社内用語)を1〜5点で採点し、問題の種類の記号を付けます。その後、2つ目のスクリプトがすべてのコピーを読んで確かめ、作業6の合格の目安(表10)と比べた **最終の評価の表** を、採点者の一致の度合いも含めて書きます。
+**後半(B): 人が採点する。** チームの2人以上が、自分のシートのコピーで、200の出力を **別々に** H1〜H4(正しい日本語、自然さ、意味が分かる、社内用語)を1〜5点で採点し、問題の種類の記号を付けます。その後、2つ目のスクリプトがすべてのコピーを読んで確かめ、作業6の合格の目安(表10)と比べた **最終の評価の表** を、採点者の一致の度合いも含めて書きます。
 
 ### 新しいファイル(今日は置き換えるファイルはありません)
 
 | ファイル | 内容 |
 | --- | --- |
-| `src\evaluation.py` | 50の書き出しの読み込み、単位の誤り・壊れた数字・学習にない値の確認、バイグラムの比較の基準、一致率とコーエンのカッパ係数、採点用 Excel の書き出しと読み込み |
+| `src\evaluation.py` | 書き出しの読み込み、単位の誤り・壊れた数字・学習にない値の確認、バイグラムの比較の基準、一致率とコーエンのカッパ係数、採点用 Excel の書き出しと読み込み |
 | `scripts\day13_final_eval.py` | 前半(A) |
 | `scripts\day13_score_summary.py` | 後半(B): 採点を読み、最終の評価の表を書く |
-| `prompts\day13_eval_prompts.csv` | 固定の50の書き出しと、その種類 |
+| `prompts\day13_eval_prompts.csv` | 固定の100の書き出しと、その種類 |
 | `tests\test_evaluation.py` | 新しいテスト7項目 |
 
 ### 出力
@@ -40,7 +83,7 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 | `docs\figures\day13_perplexity.png` | モデルのテストのパープレキシティと、比べるもの |
 | `docs\day13\scoring_sheet.xlsx` | 採点者に渡すシート |
 | `docs\day13\scoring_key.json` | 採点する各出力をどの方法で作ったか(**採点者に見せない**) |
-| `docs\day13\generations.csv` | 200の出力すべてと確認の結果(Excel で開ける) |
+| `docs\day13\generations.csv` | 400の出力すべて(best.pt と last.pt)と確認の結果(Excel で開ける) |
 | `docs\day13\auto_results.json` | 前半の数字(後半が読む) |
 | `docs\day13\scores\scores_<イニシャル>.xlsx` | 採点者ごとの、記入済みのコピー |
 | `docs\DAY13_EVALUATION.md` | **最終の評価の表**(後半) |
@@ -82,7 +125,7 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 
 | 番号 | 新しいテスト | 証明すること |
 | --- | --- | --- |
-| 75 | `test_eval_prompt_list_matches_task6_table7` | 書き出しのファイルがちょうど50個で、種類ごとの数が作業6の表7(10/10/10/10/5/5)と同じ |
+| 75 | `test_eval_prompt_list_matches_task6_table7_doubled` | 書き出しのファイルがちょうど100個で、種類ごとの数が作業6の表7の2倍(20/20/20/20/10/10) |
 | 76 | `test_units_are_learned_from_the_training_questions` | 使える単位を質問から学ぶ(年収 → 円、勤続年数 → 年、年齢 → 歳)。一番長い項目名が優先される(月平均残業時間を残業時間と読まない) |
 | 77 | `test_wrong_unit_is_flagged_and_correct_units_are_not` | 勤続年数が300万円、年齢が30年 に印が付き、正しい質問には付かない。単位と一緒に見たことのない項目は判定しない。30000万円 は学習にない値 |
 | 78 | `test_broken_number_uses_the_longest_number_in_training` | 数字の長さの上限を質問から測る(社員番号100003 から6)。30000100 に印が付き、100003 には付かない |
@@ -97,11 +140,11 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 ```
 
 約1分かかります。表示されるもの:
-1. `Beginnings: 50 (dept 10, item 10, count_rank 10, unseen 10, key_term 5, out_of_scope 5)`
+1. `Beginnings: 100 (dept 20, item 20, count_rank 20, unseen 20, key_term 10, out_of_scope 10)`
 2. `--- A1 perplexity ---`: 5行(でたらめ、学習前、バイグラム、best.pt、last.pt)と、参考として他の2つの種
 3. `Detectors on the 4553 real test questions (should be ~0): ...`
 4. `--- A2-A5 on the fixed beginnings ---`: 4行(best.pt と last.pt、それぞれ2つの方法)
-5. `Scoring sheet: ... (100 outputs)`
+5. `Scoring sheet: ... (200 outputs)`
 
 **`docs\DAY13_AUTO_EVALUATION.md` と `generations.csv` は、まだ開かないでください。** どの出力をどの方法で作ったかと、自動の印が見えてしまいます。採点の前に読むと、自分の採点が影響を受けます。先に採点し(手順6)、その後で読みます。
 
@@ -122,7 +165,7 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 - 書き出しや文を変えない。行の並べ替えやフィルターは問題ありません(行は ID で照合します)。
 - **.xlsx のまま** 保存する(Ctrl+S)。CSV で保存しない。
 
-100の出力で、1人 **約30〜45分** です。
+200の出力で、1人 **約60〜90分** です。2回に分けてもかまいません(保存して閉じ、後で続ける)。
 
 ## 手順6. 採点する
 
@@ -173,10 +216,10 @@ Day 12 で最終のモデル `runs\day12\main_s44\best.pt` ができました。
 - Final model runs/day12/main_s44/best.pt, evaluated with the task 6 criteria (unchanged).
 - A1 test perplexity <x.xx> (validation <x.xx>); untrained <n>; bigram counting baseline <x.xx>.
   The test text was used here for the first time.
-- 50 fixed beginnings x 2 methods: finished <x> % / <x> %, repetitive <x> % / <x> %, distinct-2 <x.xx> / <x.xx>.
+- 100 fixed beginnings x 2 methods: finished <x> % / <x> %, repetitive <x> % / <x> %, distinct-2 <x.xx> / <x.xx>.
   Extra checks (0 false alarms on the real test questions): wrong unit <x> % / <x> %, broken number <x> % / <x> %,
   unseen value <x> % / <x> %. last.pt: wrong unit <x> % / <x> %, copy <x> % / <x> %.
-- Human scoring (<n> scorers, 100 outputs, method hidden): H1 <x.xx>, H2 <x.xx>, H3 <x.xx>, H4 <x.xx>;
+- Human scoring (<n> scorers, 200 outputs, method hidden): H1 <x.xx>, H2 <x.xx>, H3 <x.xx>, H4 <x.xx>;
   H3 <= 2: <x> %; agreement within 1 point <x>-<x> %, kappa <x.xx>-<x.xx>.
 - <N> of <M> guidelines met. Main weakness: <e.g. item + unit combinations (wrong unit x %, H4 x.xx)>.
 - Task 11 complete.
@@ -231,10 +274,10 @@ git push
 状況: 予定通り終わった(今週の予定: 最終の評価を行い、評価の表を作る)
 内容: 作業6で決めた評価の方法と基準(変更なし)で、最終のモデルを評価した。
       テスト用のデータを初めて使い、パープレキシティを、学習前のモデルと、単純に数える方法
-      (直前の1語だけから次を予測する方法)と比べた。固定の50の書き出しと2つの生成方法で、
+      (直前の1語だけから次を予測する方法)と比べた。固定の100の書き出しと2つの生成方法で、
       完結率・繰り返し率・distinct-2 などを測り、Day 12 で見つかった誤り(項目と単位が合わない、
       壊れた数字)を数える自動の確認も加えた(本物のテスト用の質問では誤検出0件)。
-      最終のモデルの出力100件を、生成方法を隠して順番をばらばらにし、2人以上が別々に
+      最終のモデルの出力200件を、生成方法を隠して順番をばらばらにし、2人以上が別々に
       1〜5点で採点し、採点者の一致率も計算した。合格の目安と比べた最終の評価の表を作った。
       自動テスト7項目を追加し、合計81項目すべて合格。課題11はこれで完了。
 証拠: docs/DAY13_AUTO_EVALUATION.md、docs/DAY13_EVALUATION.md、docs/figures/day13_*.png
